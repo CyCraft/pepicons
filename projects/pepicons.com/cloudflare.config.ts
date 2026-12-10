@@ -5,7 +5,8 @@ export default defineConfig({
   worker: {
     name: 'pepicons',
     compatibilityDate: '2026-11-09',
-    domains: ['pepicons.cycraft.co', 'pepicons.com', 'www.pepicons.com'],
+    // Custom domains are managed in Cloudflare; scoped CI tokens cannot reconcile them.
+    workersDev: false,
     assets: { htmlHandling: 'drop-trailing-slash', notFoundHandling: '404-page' },
   },
 })
